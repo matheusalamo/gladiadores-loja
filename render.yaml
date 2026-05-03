@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: gladiadores-loja
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FTP_HOST
+        value: 131.196.198.146
+      - key: FTP_USER
+        value: GLDpb
+      - key: FTP_PASS
+        value: 09/10/2000Megane
+      - key: FTP_PORT
+        value: "21"
+      - key: FTP_PLUGIN_PATH
+        value: /cstrike/addons/amxmodx/configs/users.ini
+      - key: PIX_KEY
+        value: pro047210@gmail.com
+      - key: DISCORD_WEBHOOK
+        value: https://ptb.discord.com/api/webhooks/1500312056857886923/whNgUMfmi3pF5imyYBiRbU_gkA9srqTdIk5_ruvxGL9T-gq5NrlnYOwZli8gcrrckUDl
+      - key: ADMIN_PASSWORD
+        value: gladiadores2024
+      - key: PORT
+        value: "1000"

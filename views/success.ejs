@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Compra Realizada - GLADIADORES</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #1a1a2e; color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+    .success-box { background: #16213e; padding: 40px; border-radius: 10px; text-align: center; border: 2px solid #0f3460; max-width: 500px; }
+    .success-box h1 { color: #4CAF50; margin-bottom: 20px; }
+    .success-box p { margin: 10px 0; font-size: 1.1em; }
+    .btn { background: #e94560; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="success-box">
+    <h1>✅ Compra Realizada!</h1>
+    <p>Cargo <strong><%= cargo %></strong> ativado para o ID:</p>
+    <p><strong><%= steamId %></strong></p>
+    <p>O cargo será ativado no servidor em instantes.</p>
+    <a href="/" class="btn">Voltar à Loja</a>
+  </div>
+</body>
+</html>

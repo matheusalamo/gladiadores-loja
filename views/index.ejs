@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= serverName %> - Loja de Cargos</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #1a1a2e; color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+    .header { text-align: center; margin-bottom: 30px; }
+    .header img { width: 120px; height: 120px; border-radius: 50%; border: 3px solid #e94560; margin-bottom: 10px; }
+    .header h1 { color: #e94560; font-size: 2.5em; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+    .cargos { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 1000px; width: 100%; }
+    .cargo-card { background: #16213e; border-radius: 10px; padding: 20px; text-align: center; border: 2px solid #0f3460; transition: transform 0.3s; }
+    .cargo-card:hover { transform: translateY(-5px); border-color: #e94560; }
+    .cargo-card h2 { margin: 10px 0; font-size: 1.8em; }
+    .cargo-card .preco { font-size: 1.5em; color: #e94560; margin: 10px 0; }
+    .btn-comprar { background: #e94560; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 1em; margin-top: 10px; }
+    .btn-comprar:hover { background: #c73652; }
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; }
+    .modal.active { display: flex; }
+    .modal-content { background: #16213e; padding: 30px; border-radius: 10px; min-width: 300px; }
+    .modal-content input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #0f3460; background: #1a1a2e; color: #fff; }
+    .modal-content button { width: 100%; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="<%= imgUrl %>" alt="<%= serverName %>">
+    <h1><%= serverName %></h1>
+    <p>Loja de Cargos Automática</p>
+  </div>
+
+    <div class="cargos">
+      <% cargos.forEach(cargo => { %>
+        <div class="cargo-card">
+          <h2><%= cargo.cor %> <%= cargo.nome %></h2>
+          <div class="preco"><%= cargo.preco %></div>
+          <div style="color: #aaa; font-size: 0.9em; margin: 5px 0;">Duração: <%= cargo.duracaoDias %> dias</div>
+          <button class="btn-comprar" onclick="openModal('<%= cargo.id %>', '<%= cargo.nome %>', '<%= cargo.preco %>')">Comprar</button>
+        </div>
+      <% }); %>
+    </div>
+
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <h2 id="modal-title"></h2>
+        <p id="modal-price"></p>
+        <form action="/pagamento" method="POST">
+          <input type="hidden" name="cargoId" id="cargoIdInput">
+          <input type="text" name="steamId" placeholder="Seu ID Steam/Valve (ex: STEAM_0:1:123456)" required>
+          <button type="submit" class="btn-comprar">Confirmar Compra</button>
+          <button type="button" class="btn-comprar" onclick="closeModal()" style="background:#666;margin-top:5px;">Cancelar</button>
+        </form>
+      </div>
+    </div>
+
+  <script>
+    function openModal(cargoId, nome, preco) {
+      document.getElementById('modal').classList.add('active');
+      document.getElementById('modal-title').textContent = nome;
+      document.getElementById('modal-price').textContent = 'Preço: ' + preco;
+      document.getElementById('cargoIdInput').value = cargoId;
+    }
+    function closeModal() {
+      document.getElementById('modal').classList.remove('active');
+    }
+  </script>
+  <div style="margin-top: 30px; text-align: center;">
+    <a href="/admin/login" class="btn-comprar" style="background: #0f3460; text-decoration: none; padding: 10px 20px; display: inline-block;">🔒 Área Admin</a>
+  </div>
+</body>
+</html>

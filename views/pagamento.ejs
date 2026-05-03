@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagamento PIX - GLADIADORES</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #1a1a2e; color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+    .container { background: #16213e; padding: 30px; border-radius: 10px; max-width: 500px; width: 100%; text-align: center; border: 2px solid #0f3460; }
+    h1 { color: #e94560; margin-bottom: 20px; }
+    .cargo-info { background: #0f3460; padding: 15px; border-radius: 5px; margin: 15px 0; }
+    .qr-code { margin: 20px 0; }
+    .qr-code img { max-width: 250px; background: #fff; padding: 10px; border-radius: 5px; }
+    .pix-key { background: #1a1a2e; padding: 10px; border-radius: 5px; word-break: break-all; font-size: 0.9em; margin: 10px 0; text-align: left; }
+    button { background: #e94560; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin: 5px; }
+    button:hover { background: #c73652; }
+    .instructions { font-size: 0.9em; color: #aaa; margin: 15px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💳 Pagamento PIX</h1>
+    
+    <div class="cargo-info">
+      <h2><%= cargo %></h2>
+      <p>Valor: R$ <%= preco.toFixed(2) %></p>
+      <p>Steam ID: <%= steamId %></p>
+    </div>
+
+    <div class="qr-code">
+      <img src="<%= qrCodeBase64 %>" alt="QR Code PIX">
+    </div>
+
+    <p>Ou copie a chave PIX:</p>
+    <div class="pix-key" id="pixKey"><%= pixKey %></div>
+    <button onclick="copiarPix()">📋 Copiar Chave PIX</button>
+
+    <div class="instructions">
+      <p>1. Faça o PIX usando o QR Code ou chave acima</p>
+      <p>2. Envie o comprovante para o suporte se necessário</p>
+      <p>3. Clique no botão abaixo após o pagamento</p>
+    </div>
+
+    <form action="/solicitar-ativacao" method="POST">
+      <input type="hidden" name="steamId" value="<%= steamId %>">
+      <input type="hidden" name="cargoId" value="<%= cargoId %>">
+      <button type="submit" style="background: #4CAF50;">✅ Já Paguei - Solicitar Ativação</button>
+    </form>
+    
+    <a href="/" style="display: inline-block; margin-top: 15px; color: #e94560;">← Voltar à loja</a>
+  </div>
+
+  <script>
+    function copiarPix() {
+      const pixKey = document.getElementById('pixKey').textContent;
+      navigator.clipboard.writeText(pixKey);
+      alert('Chave PIX copiada!');
+    }
+  </script>
+</body>
+</html>
